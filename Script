@@ -64,8 +64,12 @@ CREATE TABLE Classroom (
 CREATE TABLE Class (
   ClassID   NUMBER (10) PRIMARY KEY ,
   InstructorID NUMBER (6) ,
-  ClassName   DATE ,
+  ClassName   VARCHAR (50) ,
+	Duration  
+	DifficultyLevel
   Description  VARCHAR2 (50) ,
+
+
   CONSTRAINT fk_id_instructor FOREIGN KEY (InstructorID) NOT NULL
   REFERENCES INSTRUCTOR(InstructorId)
   );
