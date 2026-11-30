@@ -20,7 +20,7 @@ CREATE TABLE Instructor (
   LastName VARCHAR2 (25) ,
   Phone VARCHAR2 (20) ,
   Email VARCHAR2 (25) NOT NULL ,
-  Rating NUMBER (1)
+  Rating NUMBER (2, 1)
   );
 
 -- MEMBER (MemberID PK, FirstName, LastName, Phone, Email, MembershipStatus, JoinDate) <- Relational Schema
@@ -176,7 +176,7 @@ ORDER BY JoinDate DESC
 ;
 
 -- 3. SELECT: Number of 5 star rated instructors who are employed at the gym
-SELECT InstructorID, FirstName, LastName
+SELECT COUNT(*) AS five_star_instrtuctors
 FROM Instructor
 WHERE Rating = 5
 ;
@@ -229,14 +229,16 @@ ORDER BY cs.SessionDate, cs.StartTime
 
 -- JOIN: 8. Class session capacity
 SELECT
-    C.CONSTRAINT_NAME,
-    C.STATUS
-FROM USER_CONSTRAINTS C
-JOIN USER_CONS_COLUMNS CC
-    ON C.CONSTRAINT_NAME = CC.CONSTRAINT_NAME
-WHERE C.TABLE_NAME = 'CLASSREGISTRATION'
-AND C.CONSTRAINT_TYPE = 'R'
-AND CC.COLUMN_NAME = 'SESSIONID'
+    cs.SessionID ,
+    cs.SessionDate,
+	cs.Capacity ,
+	COUNT (cr.RegistrationID) AS total_registered
+FROM ClassSession cs
+LEFT JOIN ClassRegistration cr
+    ON cs.SessionID = cr.SessionID
+AND cr.RegistrationStatus = 'Registered'
+GROUP BY cs.SessionID, cs.SessionDate, cs.Capacity
+ORDER BY cs.SessionDate, cs.SessionID
 ;
 
 -- JOIN: 9. Room usage: sessions held in each classroom
@@ -316,12 +318,12 @@ ORDER BY sessions_scheduled DESC
 
 -- 14. JOIN: Classes with the longest waitlist
 SELECT c.ClassName,
-       COUNT(w.WaitlistRegistrationID) AS people_waiting
+       COUNT(w.RegistrationID) AS people_waiting
 FROM WaitlistRegistration w
 JOIN ClassRegistration cr ON cr.RegistrationID = w.RegistrationID
 JOIN ClassSession cs      ON cs.SessionID      = cr.SessionID
 JOIN Class c              ON c.ClassID         = cs.ClassID
-WHERE w.WaitlistRegistrationStatus = 'Active'
+WHERE cr.RegistrationStatus = 'Waitlisted'
 GROUP BY c.ClassName
 ORDER BY people_waiting DESC, c.ClassName
 ;
