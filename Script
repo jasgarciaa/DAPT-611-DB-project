@@ -87,7 +87,7 @@ CREATE TABLE ClassSession (
   ALTER TABLE ClassSession ADD CONSTRAINT fk_id_classroom FOREIGN KEY (ClassroomID)
 	  REFERENCES Classroom (ClassroomID) ENABLE;
 
-## FIX RELATIONAL SCHEMA HERE
+-- FIX RELATIONAL SCHEMA HERE
 -- DISCIPLINE ( DisciplineID PK, DisciplineName, DisciplineID FK -> InstructorID) <- Relational Schema
 
 CREATE TABLE Discipline (
@@ -127,7 +127,7 @@ CREATE TABLE EquipmentAssignment (
 
   ALTER TABLE EquipmentAssignment ADD CONSTRAINT fk_ea_Classroom FOREIGN KEY (ClassroomID)
 	  REFERENCES Classroom (ClassroomID) ENABLE;
-  ALTER TABLE EquipmentAssignment ADD CONSTRAINT fk_ea_Equipment" FOREIGN KEY (EquipmentID)
+  ALTER TABLE EquipmentAssignment ADD CONSTRAINT fk_ea_Equipment FOREIGN KEY (EquipmentID)
 	  REFERENCES Equipment (EquipmentID) ENABLE;
 
 -- WAITLISTREGISTRATION (WaitlistRegistrationStatus, QueuePosition, RegistrationID PK -> CLASSREGISTRATION) <- Relational Schema
@@ -155,7 +155,7 @@ CREATE TABLE InstructorAbility (
 ALTER TABLE InstructorAbility ADD CONSTRAINT fk_ia_discipline FOREIGN KEY (DisciplineID)
 	  REFERENCES Discipline (DisciplineID) ENABLE;
   ALTER TABLE InstructorAbility ADD CONSTRAINT fk_ia_Instructor FOREIGN KEY (InstructorID)
-	  REFERENCES InstructorID (InstructorID) ENABLE;
+	  REFERENCES Instructor (InstructorID) ENABLE;
 
 -- DATA INSERTION
 
@@ -171,7 +171,7 @@ ORDER BY Rating DESC
 -- 2. SELECT STATEMENT: All active members, newest members first
 SELECT MemberID, FirstName, LastName, Email, MembershipStatus, JoinDate
 FROM Member
-WHERE MembershipStatus = ‘Active’
+WHERE MembershipStatus = 'Active'
 ORDER BY JoinDate DESC
 ;
 
@@ -195,7 +195,7 @@ FirstName,
 LastName,
 MembershipStatus
 FROM Member
-WHERE MembershipStatus = ‘Active’
+WHERE MembershipStatus = 'Active'
 ;
 
 -- 6. JOIN: Sessions and registrations
@@ -215,8 +215,8 @@ ORDER BY
 
 -- 7. JOIN: Full class schedule with instructor and room
 SELECT cs.SessionDate,
-       TO_CHAR(cs.StartTime, ‘HH24:MI’) AS start_time,
-       TO_CHAR(cs.EndTime, ‘HH24:MI’) AS end_time,
+       TO_CHAR(cs.StartTime, 'HH24:MI') AS start_time,
+       TO_CHAR(cs.EndTime, 'HH24:MI') AS end_time,
        c.ClassName,
        i.FirstName || ' ' || i.LastName AS instructor,
        cl.ClassroomName, cl.Location
@@ -234,9 +234,9 @@ SELECT
 FROM USER_CONSTRAINTS C
 JOIN USER_CONS_COLUMNS CC
     ON C.CONSTRAINT_NAME = CC.CONSTRAINT_NAME
-WHERE C.TABLE_NAME = ‘CLASSREGISTRATION’
-AND C.CONSTRAINT_TYPE = ‘R’
-AND CC.COLUMN_NAME = ‘SESSIONID’
+WHERE C.TABLE_NAME = 'CLASSREGISTRATION'
+AND C.CONSTRAINT_TYPE = 'R'
+AND CC.COLUMN_NAME = 'SESSIONID'
 ;
 
 -- JOIN: 9. Room usage: sessions held in each classroom
@@ -271,7 +271,7 @@ JOIN CLASS C
     ON CS.CLASSID = C.CLASSID
 LEFT JOIN CLASSREGISTRATION CR
     ON CS.SESSIONID = CR.SESSIONID
-    AND CR.REGISTRATIONSTATUS = ‘Registered’
+    AND CR.REGISTRATIONSTATUS = 'Registered'
 GROUP BY
     C.CLASSNAME,
     CS.SESSIONID,
@@ -293,7 +293,7 @@ JOIN CLASS C
     ON CS.CLASSID = C.CLASSID
 LEFT JOIN CLASSREGISTRATION CR
     ON CS.SESSIONID = CR.SESSIONID
-    AND CR.REGISTRATIONSTATUS = ‘Registered’
+    AND CR.REGISTRATIONSTATUS = 'Registered'
 GROUP BY
     C.CLASSNAME,
     CS.SESSIONID,
@@ -321,7 +321,7 @@ FROM WaitlistRegistration w
 JOIN ClassRegistration cr ON cr.RegistrationID = w.RegistrationID
 JOIN ClassSession cs      ON cs.SessionID      = cr.SessionID
 JOIN Class c              ON c.ClassID         = cs.ClassID
-WHERE w.WaitlistRegistrationStatus = ‘Active’
+WHERE w.WaitlistRegistrationStatus = 'Active'
 GROUP BY c.ClassName
 ORDER BY people_waiting DESC, c.ClassName
 ;
@@ -334,7 +334,7 @@ SELECT
 FROM ClassSession cs
 LEFT JOIN Classroom c
     ON cs.ClassroomID = c.ClassroomID
-WHERE cs.SessionDate = DATE ‘2026-11-10’
+WHERE cs.SessionDate = DATE '2026-11-10'
 GROUP BY
     cs.ClassroomID,
     c.ClassroomName
