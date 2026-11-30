@@ -130,11 +130,10 @@ CREATE TABLE EquipmentAssignment (
   ALTER TABLE EquipmentAssignment ADD CONSTRAINT fk_ea_Equipment" FOREIGN KEY (EquipmentID)
 	  REFERENCES Equipment (EquipmentID) ENABLE;
 
--- WAITLISTREGISTRATION (WaitlistRegistrationID PK, WaitlistRegistrationStatus, QueuePosition, RegistrationID -> CLASSREGISTRATION) <- Relational Schema
+-- WAITLISTREGISTRATION (WaitlistRegistrationStatus, QueuePosition, RegistrationID PK -> CLASSREGISTRATION) <- Relational Schema
 
 CREATE TABLE WaitlistRegistration (
-WaitlistRegistrationID   NUMBER PRIMARY KEY , 
-RegistrationID  NUMBER ,
+RegistrationID   NUMBER PRIMARY KEY , 
 QueuePosition NUMBER (2 , 0) ,
 CONSTRAINT fk_orders_customer FOREIGN KEY (customer_id)
 REFERENCES customer(customer_id)
