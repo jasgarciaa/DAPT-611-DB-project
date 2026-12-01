@@ -134,6 +134,64 @@ ALTER TABLE ClassRegistration ADD CONSTRAINT chk_cr_status
 
 -- SECTION C. SOURCE DATA / TASK 5 - MUST BE POPULATED BEFORE EXECUTION
 
+INSERT INTO Member (MemberID, FirstName, LastName, Phone, Email, MembershipStatus, JoinDate) VALUES (14, 'Jacob', 'Thomas', '555-310-2014', 'jacob.thomas@email.com', 'Active', DATE '2025-02-14');
+INSERT INTO Member (MemberID, FirstName, LastName, Phone, Email, MembershipStatus, JoinDate) VALUES (15, 'Grace', 'Taylor', '555-310-2015', 'grace.taylor@email.com', 'Active', DATE '2025-03-19');
+INSERT INTO Member (MemberID, FirstName, LastName, Phone, Email, MembershipStatus, JoinDate) VALUES (16, 'Aiden', 'Moore', '555-310-2016', 'aiden.moore@email.com', 'Active', DATE '2025-04-21');
+INSERT INTO Member (MemberID, FirstName, LastName, Phone, Email, MembershipStatus, JoinDate) VALUES (17, 'Lily', 'Jackson', '555-310-2017', 'lily.jackson@email.com', 'Active', DATE '2025-05-27');
+INSERT INTO Member (MemberID, FirstName, LastName, Phone, Email, MembershipStatus, JoinDate) VALUES (18, 'Caleb', 'Martin', '555-310-2018', 'caleb.martin@email.com', 'Active', DATE '2025-06-11');
+INSERT INTO Member (MemberID, FirstName, LastName, Phone, Email, MembershipStatus, JoinDate) VALUES (19, 'Zoe', 'Lee', '555-310-2019', 'zoe.lee@email.com', 'Active', DATE '2025-07-03');
+INSERT INTO Member (MemberID, FirstName, LastName, Phone, Email, MembershipStatus, JoinDate) VALUES (20, 'Owen', 'Thompson', '555-310-2020', 'owen.thompson@email.com', 'Active', DATE '2025-08-16');
+INSERT INTO Member (MemberID, FirstName, LastName, Phone, Email, MembershipStatus, JoinDate) VALUES (21, 'Nora', 'White', '555-310-2021', 'nora.white@email.com', 'Active', DATE '2025-09-09');
+INSERT INTO Member (MemberID, FirstName, LastName, Phone, Email, MembershipStatus, JoinDate) VALUES (22, 'Wyatt', 'Harris', '555-310-2022', 'wyatt.harris@email.com', 'Active', DATE '2025-10-01');
+INSERT INTO Member (MemberID, FirstName, LastName, Phone, Email, MembershipStatus, JoinDate) VALUES (23, 'Leah', 'Clark', '555-310-2023', 'leah.clark@email.com', 'Inactive', DATE '2023-05-12');
+INSERT INTO Member (MemberID, FirstName, LastName, Phone, Email, MembershipStatus, JoinDate) VALUES (24, 'Isaac', 'Lewis', '555-310-2024', 'isaac.lewis@email.com', 'Inactive', DATE '2023-08-20');
+INSERT INTO Member (MemberID, FirstName, LastName, Phone, Email, MembershipStatus, JoinDate) VALUES (25, 'Ruby', 'Walker', '555-310-2025', 'ruby.walker@email.com', 'Inactive', DATE '2023-11-02');
+INSERT INTO Member (MemberID, FirstName, LastName, Phone, Email, MembershipStatus, JoinDate) VALUES (26, 'Hunter', 'Hall', '555-310-2026', 'hunter.hall@email.com', 'Inactive', DATE '2024-02-28');
+INSERT INTO Member (MemberID, FirstName, LastName, Phone, Email, MembershipStatus, JoinDate) VALUES (27, 'Stella', 'Young', '555-310-2027', 'stella.young@email.com', 'Inactive', DATE '2024-06-17');
+INSERT INTO Member (MemberID, FirstName, LastName, Phone, Email, MembershipStatus, JoinDate) VALUES (28, 'Miles', 'King', '555-310-2028', 'miles.king@email.com', 'Inactive', DATE '2025-01-25');
+-- Equipment
+INSERT INTO Equipment (EquipmentID, EquipmentName, EquipmentType, StockQuantity, PurchaseDate, Condition) VALUES (1, 'Yoga Mat', 'Accessory', 30, DATE '2025-09-01', 'New');
+INSERT INTO Equipment (EquipmentID, EquipmentName, EquipmentType, StockQuantity, PurchaseDate, Condition) VALUES (2, 'Spin Bike', 'Cardio', 12, DATE '2023-03-15', 'Good');
+INSERT INTO Equipment (EquipmentID, EquipmentName, EquipmentType, StockQuantity, PurchaseDate, Condition) VALUES (3, 'Dumbbell Set 5-50 lb', 'Free Weights', 10, DATE '2022-06-20', 'Good');
+INSERT INTO Equipment (EquipmentID, EquipmentName, EquipmentType, StockQuantity, PurchaseDate, Condition) VALUES (4, 'Kettlebell 16 kg', 'Free Weights', 8, DATE '2021-11-05', 'Fair');
+INSERT INTO Equipment (EquipmentID, EquipmentName, EquipmentType, StockQuantity, PurchaseDate, Condition) VALUES (5, 'Pilates Reformer', 'Machine', 6, DATE '2024-02-10', 'New');
+INSERT INTO Equipment (EquipmentID, EquipmentName, EquipmentType, StockQuantity, PurchaseDate, Condition) VALUES (6, 'Heavy Punching Bag', 'Boxing', 5, DATE '2020-08-12', 'Poor');
+INSERT INTO Equipment (EquipmentID, EquipmentName, EquipmentType, StockQuantity, PurchaseDate, Condition) VALUES (7, 'Resistance Band Set', 'Accessory', 20, DATE '2024-07-22', 'Good');
+INSERT INTO Equipment (EquipmentID, EquipmentName, EquipmentType, StockQuantity, PurchaseDate, Condition) VALUES (8, 'Rowing Machine', 'Cardio', 2, DATE '2018-04-30', 'Retired');
+-- Classroom
+INSERT INTO Classroom (ClassroomID, ClassroomType, ClassroomName, Location, Capacity) VALUES (1, 'Studio', 'Studio A', 'Main Building, Floor 1', 20);
+INSERT INTO Classroom (ClassroomID, ClassroomType, ClassroomName, Location, Capacity) VALUES (2, 'Studio', 'Studio B', 'Main Building, Floor 2', 15);
+INSERT INTO Classroom (ClassroomID, ClassroomType, ClassroomName, Location, Capacity) VALUES (3, 'Cycling', 'Spin Room', 'East Wing, Floor 1', 12);
+INSERT INTO Classroom (ClassroomID, ClassroomType, ClassroomName, Location, Capacity) VALUES (4, 'Training', 'Strength Room', 'West Wing, Floor 1', 8);
+-- Discipline
+INSERT INTO Discipline (DisciplineID, DisciplineName) VALUES (1, 'Yoga');
+INSERT INTO Discipline (DisciplineID, DisciplineName) VALUES (2, 'Cycling');
+INSERT INTO Discipline (DisciplineID, DisciplineName) VALUES (3, 'Strength Training');
+INSERT INTO Discipline (DisciplineID, DisciplineName) VALUES (4, 'Pilates');
+INSERT INTO Discipline (DisciplineID, DisciplineName) VALUES (5, 'Boxing');
+-- Class
+INSERT INTO Class (ClassID, InstructorID, ClassName, Duration, DifficultyLevel, Description) VALUES (1, 1, 'Vinyasa Flow Yoga', '60 min', 'I', 'Flowing yoga linking breath and movement');
+INSERT INTO Class (ClassID, InstructorID, ClassName, Duration, DifficultyLevel, Description) VALUES (2, 2, 'Indoor Cycling', '45 min', 'I', 'High-energy interval ride on spin bikes');
+INSERT INTO Class (ClassID, InstructorID, ClassName, Duration, DifficultyLevel, Description) VALUES (3, 3, 'Strength Fundamentals', '60 min', 'B', 'Intro to safe lifting with free weights');
+INSERT INTO Class (ClassID, InstructorID, ClassName, Duration, DifficultyLevel, Description) VALUES (4, 4, 'Reformer Pilates', '50 min', 'I', 'Core and posture work on the reformer');
+INSERT INTO Class (ClassID, InstructorID, ClassName, Duration, DifficultyLevel, Description) VALUES (5, 5, 'Boxing Conditioning', '45 min', 'A', 'Bag work, footwork, and conditioning drills');
+INSERT INTO Class (ClassID, InstructorID, ClassName, Duration, DifficultyLevel, Description) VALUES (6, 1, 'Restorative Yoga', '60 min', 'B', 'Slow, supported poses for recovery');
+-- ClassSession
+INSERT INTO ClassSession (SessionID, SessionDate, StartTime, EndTime, Capacity, ClassID, ClassroomID) VALUES (1, DATE '2026-11-10', TIMESTAMP '2026-11-10 09:00:00', TIMESTAMP '2026-11-10 10:00:00', 15, 1, 1);
+INSERT INTO ClassSession (SessionID, SessionDate, StartTime, EndTime, Capacity, ClassID, ClassroomID) VALUES (2, DATE '2026-11-10', TIMESTAMP '2026-11-10 12:00:00', TIMESTAMP '2026-11-10 12:50:00', 12, 4, 1);
+INSERT INTO ClassSession (SessionID, SessionDate, StartTime, EndTime, Capacity, ClassID, ClassroomID) VALUES (3, DATE '2026-11-10', TIMESTAMP '2026-11-10 18:00:00', TIMESTAMP '2026-11-10 18:45:00', 12, 2, 3);
+INSERT INTO ClassSession (SessionID, SessionDate, StartTime, EndTime, Capacity, ClassID, ClassroomID) VALUES (4, DATE '2026-11-12', TIMESTAMP '2026-11-12 07:00:00', TIMESTAMP '2026-11-12 08:00:00', 4, 3, 4);
+INSERT INTO ClassSession (SessionID, SessionDate, StartTime, EndTime, Capacity, ClassID, ClassroomID) VALUES (5, DATE '2026-11-14', TIMESTAMP '2026-11-14 10:00:00', TIMESTAMP '2026-11-14 10:45:00', 10, 5, 2);
+INSERT INTO ClassSession (SessionID, SessionDate, StartTime, EndTime, Capacity, ClassID, ClassroomID) VALUES (6, DATE '2026-11-17', TIMESTAMP '2026-11-17 18:00:00', TIMESTAMP '2026-11-17 19:00:00', 2, 6, 4);
+INSERT INTO ClassSession (SessionID, SessionDate, StartTime, EndTime, Capacity, ClassID, ClassroomID) VALUES (7, DATE '2026-11-19', TIMESTAMP '2026-11-19 09:00:00', TIMESTAMP '2026-11-19 10:00:00', 15, 1, 1);
+INSERT INTO ClassSession (SessionID, SessionDate, StartTime, EndTime, Capacity, ClassID, ClassroomID) VALUES (8, DATE '2026-11-21', TIMESTAMP '2026-11-21 08:00:00', TIMESTAMP '2026-11-21 08:45:00', 12, 2, 3);
+INSERT INTO ClassSession (SessionID, SessionDate, StartTime, EndTime, Capacity, ClassID, ClassroomID) VALUES (9, DATE '2026-12-03', TIMESTAMP '2026-12-03 17:30:00', TIMESTAMP '2026-12-03 18:30:00', 6, 3, 4);
+INSERT INTO ClassSession (SessionID, SessionDate, StartTime, EndTime, Capacity, ClassID, ClassroomID) VALUES (10, DATE '2026-12-05', TIMESTAMP '2026-12-05 10:00:00', TIMESTAMP '2026-12-05 10:50:00', 10, 4, 2);
+-- InstructorAbility
+INSERT INTO InstructorAbility (InstructorAbilityID, InstructorID, DisciplineID, DisciplineLevel) VALUES (1, 1, 1, 'Expert');
+INSERT INTO InstructorAbility (InstructorAbilityID, InstructorID, DisciplineID, DisciplineLevel) VALUES (2, 1, 4, 'Intermediate');
+INSERT INTO InstructorAbility (InstructorAbilityID, InstructorID, DisciplineID, DisciplineLevel) VALUES (3, 2, 2, 'Expert');
+INSERT INTO InstructorAbility (InstructorAbilityID, InstructorID, DisciplineID, DisciplineLevel) VALUES (4, 2, 3, 'Intermediate');
 INSERT INTO InstructorAbility (InstructorAbilityID, InstructorID, DisciplineID, DisciplineLevel) VALUES (5, 3, 3, 'Expert');
 INSERT INTO InstructorAbility (InstructorAbilityID, InstructorID, DisciplineID, DisciplineLevel) VALUES (6, 4, 4, 'Advanced');
 INSERT INTO InstructorAbility (InstructorAbilityID, InstructorID, DisciplineID, DisciplineLevel) VALUES (7, 4, 1, 'Beginner');
