@@ -134,6 +134,66 @@ ALTER TABLE ClassRegistration ADD CONSTRAINT chk_cr_status
 
 -- SECTION C. SOURCE DATA / TASK 5 - MUST BE POPULATED BEFORE EXECUTION
 
+INSERT INTO InstructorAbility (InstructorAbilityID, InstructorID, DisciplineID, DisciplineLevel) VALUES (5, 3, 3, 'Expert');
+INSERT INTO InstructorAbility (InstructorAbilityID, InstructorID, DisciplineID, DisciplineLevel) VALUES (6, 4, 4, 'Advanced');
+INSERT INTO InstructorAbility (InstructorAbilityID, InstructorID, DisciplineID, DisciplineLevel) VALUES (7, 4, 1, 'Beginner');
+INSERT INTO InstructorAbility (InstructorAbilityID, InstructorID, DisciplineID, DisciplineLevel) VALUES (8, 5, 5, 'Advanced');
+INSERT INTO InstructorAbility (InstructorAbilityID, InstructorID, DisciplineID, DisciplineLevel) VALUES (9, 5, 3, 'Intermediate');
+INSERT INTO InstructorAbility (InstructorAbilityID, InstructorID, DisciplineID, DisciplineLevel) VALUES (10, 6, 2, 'Intermediate');
+-- ClassRegistration
+INSERT INTO ClassRegistration (RegistrationID, RegistrationDate, RegistrationStatus, AttendanceStatus, MaxClassCapacity, MemberID, SessionID) VALUES (1, DATE '2026-10-31', 'Registered', 'Attended', 15, 1, 1);
+INSERT INTO ClassRegistration (RegistrationID, RegistrationDate, RegistrationStatus, AttendanceStatus, MaxClassCapacity, MemberID, SessionID) VALUES (2, DATE '2026-11-01', 'Registered', 'Attended', 15, 2, 1);
+INSERT INTO ClassRegistration (RegistrationID, RegistrationDate, RegistrationStatus, AttendanceStatus, MaxClassCapacity, MemberID, SessionID) VALUES (3, DATE '2026-11-02', 'Registered', 'Attended', 15, 3, 1);
+INSERT INTO ClassRegistration (RegistrationID, RegistrationDate, RegistrationStatus, AttendanceStatus, MaxClassCapacity, MemberID, SessionID) VALUES (4, DATE '2026-11-03', 'Registered', 'Attended', 15, 4, 1);
+INSERT INTO ClassRegistration (RegistrationID, RegistrationDate, RegistrationStatus, AttendanceStatus, MaxClassCapacity, MemberID, SessionID) VALUES (5, DATE '2026-11-04', 'Registered', 'Attended', 15, 5, 1);
+INSERT INTO ClassRegistration (RegistrationID, RegistrationDate, RegistrationStatus, AttendanceStatus, MaxClassCapacity, MemberID, SessionID) VALUES (6, DATE '2026-11-05', 'Registered', 'Attended', 15, 6, 1);
+INSERT INTO ClassRegistration (RegistrationID, RegistrationDate, RegistrationStatus, AttendanceStatus, MaxClassCapacity, MemberID, SessionID) VALUES (7, DATE '2026-10-31', 'Registered', 'No-Show', 12, 7, 2);
+INSERT INTO ClassRegistration (RegistrationID, RegistrationDate, RegistrationStatus, AttendanceStatus, MaxClassCapacity, MemberID, SessionID) VALUES (8, DATE '2026-11-01', 'Registered', 'Attended', 12, 8, 2);
+INSERT INTO ClassRegistration (RegistrationID, RegistrationDate, RegistrationStatus, AttendanceStatus, MaxClassCapacity, MemberID, SessionID) VALUES (9, DATE '2026-11-02', 'Registered', 'Attended', 12, 9, 2);
+INSERT INTO ClassRegistration (RegistrationID, RegistrationDate, RegistrationStatus, AttendanceStatus, MaxClassCapacity, MemberID, SessionID) VALUES (10, DATE '2026-11-03', 'Registered', 'Attended', 12, 10, 2);
+INSERT INTO ClassRegistration (RegistrationID, RegistrationDate, RegistrationStatus, AttendanceStatus, MaxClassCapacity, MemberID, SessionID) VALUES (11, DATE '2026-10-31', 'Registered', 'Attended', 12, 11, 3);
+INSERT INTO ClassRegistration (RegistrationID, RegistrationDate, RegistrationStatus, AttendanceStatus, MaxClassCapacity, MemberID, SessionID) VALUES (12, DATE '2026-11-01', 'Registered', 'Attended', 12, 12, 3);
+INSERT INTO ClassRegistration (RegistrationID, RegistrationDate, RegistrationStatus, AttendanceStatus, MaxClassCapacity, MemberID, SessionID) VALUES (13, DATE '2026-11-02', 'Registered', 'Attended', 12, 13, 3);
+INSERT INTO ClassRegistration (RegistrationID, RegistrationDate, RegistrationStatus, AttendanceStatus, MaxClassCapacity, MemberID, SessionID) VALUES (14, DATE '2026-11-03', 'Registered', 'No-Show', 12, 14, 3);
+INSERT INTO ClassRegistration (RegistrationID, RegistrationDate, RegistrationStatus, AttendanceStatus, MaxClassCapacity, MemberID, SessionID) VALUES (15, DATE '2026-11-04', 'Registered', 'Attended', 12, 15, 3);
+INSERT INTO ClassRegistration (RegistrationID, RegistrationDate, RegistrationStatus, AttendanceStatus, MaxClassCapacity, MemberID, SessionID) VALUES (16, DATE '2026-11-02', 'Registered', 'Attended', 4, 16, 4);
+INSERT INTO ClassRegistration (RegistrationID, RegistrationDate, RegistrationStatus, AttendanceStatus, MaxClassCapacity, MemberID, SessionID) VALUES (17, DATE '2026-11-03', 'Registered', 'Attended', 4, 17, 4);
+INSERT INTO ClassRegistration (RegistrationID, RegistrationDate, RegistrationStatus, AttendanceStatus, MaxClassCapacity, MemberID, SessionID) VALUES (18, DATE '2026-11-04', 'Registered', 'Attended', 4, 18, 4);
+INSERT INTO ClassRegistration (RegistrationID, RegistrationDate, RegistrationStatus, AttendanceStatus, MaxClassCapacity, MemberID, SessionID) VALUES (19, DATE '2026-11-05', 'Registered', 'Attended', 4, 1, 4);
+INSERT INTO ClassRegistration (RegistrationID, RegistrationDate, RegistrationStatus, AttendanceStatus, MaxClassCapacity, MemberID, SessionID) VALUES (20, DATE '2026-11-04', 'Registered', 'Attended', 10, 2, 5);
+INSERT INTO ClassRegistration (RegistrationID, RegistrationDate, RegistrationStatus, AttendanceStatus, MaxClassCapacity, MemberID, SessionID) VALUES (21, DATE '2026-11-05', 'Registered', 'No-Show', 10, 3, 5);
+INSERT INTO ClassRegistration (RegistrationID, RegistrationDate, RegistrationStatus, AttendanceStatus, MaxClassCapacity, MemberID, SessionID) VALUES (22, DATE '2026-11-06', 'Registered', 'Attended', 10, 4, 5);
+INSERT INTO ClassRegistration (RegistrationID, RegistrationDate, RegistrationStatus, AttendanceStatus, MaxClassCapacity, MemberID, SessionID) VALUES (23, DATE '2026-11-07', 'Registered', 'Attended', 10, 5, 5);
+INSERT INTO ClassRegistration (RegistrationID, RegistrationDate, RegistrationStatus, AttendanceStatus, MaxClassCapacity, MemberID, SessionID) VALUES (24, DATE '2026-11-08', 'Cancelled', NULL, 10, 19, 5);
+INSERT INTO ClassRegistration (RegistrationID, RegistrationDate, RegistrationStatus, AttendanceStatus, MaxClassCapacity, MemberID, SessionID) VALUES (25, DATE '2026-11-07', 'Registered', 'Attended', 2, 6, 6);
+INSERT INTO ClassRegistration (RegistrationID, RegistrationDate, RegistrationStatus, AttendanceStatus, MaxClassCapacity, MemberID, SessionID) VALUES (26, DATE '2026-11-08', 'Registered', 'Attended', 2, 7, 6);
+INSERT INTO ClassRegistration (RegistrationID, RegistrationDate, RegistrationStatus, AttendanceStatus, MaxClassCapacity, MemberID, SessionID) VALUES (27, DATE '2026-11-09', 'Waitlisted', NULL, 2, 8, 6);
+INSERT INTO ClassRegistration (RegistrationID, RegistrationDate, RegistrationStatus, AttendanceStatus, MaxClassCapacity, MemberID, SessionID) VALUES (28, DATE '2026-11-10', 'Waitlisted', NULL, 2, 9, 6);
+INSERT INTO ClassRegistration (RegistrationID, RegistrationDate, RegistrationStatus, AttendanceStatus, MaxClassCapacity, MemberID, SessionID) VALUES (29, DATE '2026-11-11', 'Waitlisted', NULL, 2, 10, 6);
+INSERT INTO ClassRegistration (RegistrationID, RegistrationDate, RegistrationStatus, AttendanceStatus, MaxClassCapacity, MemberID, SessionID) VALUES (30, DATE '2026-11-09', 'Registered', 'Attended', 15, 11, 7);
+INSERT INTO ClassRegistration (RegistrationID, RegistrationDate, RegistrationStatus, AttendanceStatus, MaxClassCapacity, MemberID, SessionID) VALUES (31, DATE '2026-11-10', 'Registered', 'Attended', 15, 12, 7);
+INSERT INTO ClassRegistration (RegistrationID, RegistrationDate, RegistrationStatus, AttendanceStatus, MaxClassCapacity, MemberID, SessionID) VALUES (32, DATE '2026-11-11', 'Registered', 'Attended', 15, 13, 7);
+INSERT INTO ClassRegistration (RegistrationID, RegistrationDate, RegistrationStatus, AttendanceStatus, MaxClassCapacity, MemberID, SessionID) VALUES (33, DATE '2026-11-12', 'Registered', 'Attended', 15, 20, 7);
+INSERT INTO ClassRegistration (RegistrationID, RegistrationDate, RegistrationStatus, AttendanceStatus, MaxClassCapacity, MemberID, SessionID) VALUES (34, DATE '2026-11-11', 'Registered', 'Attended', 12, 14, 8);
+INSERT INTO ClassRegistration (RegistrationID, RegistrationDate, RegistrationStatus, AttendanceStatus, MaxClassCapacity, MemberID, SessionID) VALUES (35, DATE '2026-11-12', 'Registered', 'No-Show', 12, 15, 8);
+INSERT INTO ClassRegistration (RegistrationID, RegistrationDate, RegistrationStatus, AttendanceStatus, MaxClassCapacity, MemberID, SessionID) VALUES (36, DATE '2026-11-13', 'Registered', 'Attended', 12, 21, 8);
+INSERT INTO ClassRegistration (RegistrationID, RegistrationDate, RegistrationStatus, AttendanceStatus, MaxClassCapacity, MemberID, SessionID) VALUES (37, DATE '2026-11-23', 'Registered', 'Pending', 6, 16, 9);
+INSERT INTO ClassRegistration (RegistrationID, RegistrationDate, RegistrationStatus, AttendanceStatus, MaxClassCapacity, MemberID, SessionID) VALUES (38, DATE '2026-11-24', 'Registered', 'Pending', 6, 22, 9);
+INSERT INTO ClassRegistration (RegistrationID, RegistrationDate, RegistrationStatus, AttendanceStatus, MaxClassCapacity, MemberID, SessionID) VALUES (39, DATE '2026-11-25', 'Registered', 'Pending', 6, 2, 9);
+INSERT INTO ClassRegistration (RegistrationID, RegistrationDate, RegistrationStatus, AttendanceStatus, MaxClassCapacity, MemberID, SessionID) VALUES (40, DATE '2026-11-25', 'Registered', 'Pending', 10, 17, 10);
+INSERT INTO ClassRegistration (RegistrationID, RegistrationDate, RegistrationStatus, AttendanceStatus, MaxClassCapacity, MemberID, SessionID) VALUES (41, DATE '2026-11-26', 'Registered', 'Pending', 10, 3, 10);
+-- EquipmentAssignment
+INSERT INTO EquipmentAssignment (AssignmentID, EquipmentID, ClassroomID, QuantityRequired, AssignmentDate, AssignmentStatus) VALUES (1, 1, 1, 20, DATE '2025-09-05', 'Assigned');
+INSERT INTO EquipmentAssignment (AssignmentID, EquipmentID, ClassroomID, QuantityRequired, AssignmentDate, AssignmentStatus) VALUES (2, 2, 3, 12, DATE '2023-03-20', 'Assigned');
+INSERT INTO EquipmentAssignment (AssignmentID, EquipmentID, ClassroomID, QuantityRequired, AssignmentDate, AssignmentStatus) VALUES (3, 3, 4, 6, DATE '2022-07-01', 'Assigned');
+INSERT INTO EquipmentAssignment (AssignmentID, EquipmentID, ClassroomID, QuantityRequired, AssignmentDate, AssignmentStatus) VALUES (4, 5, 2, 6, DATE '2024-02-15', 'Assigned');
+INSERT INTO EquipmentAssignment (AssignmentID, EquipmentID, ClassroomID, QuantityRequired, AssignmentDate, AssignmentStatus) VALUES (5, 6, 2, 4, DATE '2020-09-01', 'Assigned');
+INSERT INTO EquipmentAssignment (AssignmentID, EquipmentID, ClassroomID, QuantityRequired, AssignmentDate, AssignmentStatus) VALUES (6, 8, 4, 2, DATE '2018-05-10', 'Unassigned');
+-- WaitlistRegistration
+INSERT INTO WaitlistRegistration (RegistrationID, WaitlistRegistrationStatus, QueuePosition, Order_Date) VALUES (27, 'Waiting', 1, DATE '2026-11-09');
+INSERT INTO WaitlistRegistration (RegistrationID, WaitlistRegistrationStatus, QueuePosition, Order_Date) VALUES (28, 'Waiting', 2, DATE '2026-11-10');
+INSERT INTO WaitlistRegistration (RegistrationID, WaitlistRegistrationStatus, QueuePosition, Order_Date) VALUES (29, 'Waiting', 3, DATE '2026-11-11');
+COMMIT;
 
 -- SECTION D. VALIDATED WAITLIST PROMOTION TRIGGER
 
