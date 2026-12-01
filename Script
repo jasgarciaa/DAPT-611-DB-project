@@ -155,6 +155,83 @@ ALTER TABLE InstructorAbility ADD CONSTRAINT fk_ia_discipline FOREIGN KEY (Disci
   ALTER TABLE InstructorAbility ADD CONSTRAINT fk_ia_Instructor FOREIGN KEY (InstructorID) NOT NULL
 	  REFERENCES Instructor (InstructorID) ENABLE;
 
+-- TRIGGER FOR WAITLIST
+
+CREATE OR REPLACE EDITIONABLE TRIGGER TRG_AUTO_WAITLIST_PROMOTION 
+FOR UPDATE OF REGISTRATIONSTATUS ON CLASSREGISTRATION
+COMPOUND TRIGGER
+
+    TYPE session_list IS TABLE OF NUMBER
+        INDEX BY PLS_INTEGER;
+
+    sessions session_list;
+    session_count NUMBER := 0;
+
+    AFTER EACH ROW IS
+    BEGIN
+        IF :OLD.REGISTRATIONSTATUS = 'Registered'
+           AND :NEW.REGISTRATIONSTATUS = 'Cancelled' THEN
+
+            session_count := session_count + 1;
+            sessions(session_count) := :NEW.SESSIONID;
+
+        END IF;
+    END AFTER EACH ROW;
+
+    AFTER STATEMENT IS
+        v_capacity NUMBER;
+        v_registered NUMBER;
+        v_next NUMBER;
+    BEGIN
+        FOR i IN 1 .. session_count LOOP
+
+            SELECT MAX(MAXCLASSCAPACITY),
+                   COUNT(CASE
+                       WHEN REGISTRATIONSTATUS = 'Registered'
+                       THEN 1
+                   END)
+            INTO v_capacity, v_registered
+            FROM CLASSREGISTRATION
+            WHERE SESSIONID = sessions(i);
+
+            IF v_capacity IS NOT NULL
+               AND v_registered < v_capacity THEN
+
+                BEGIN
+                    SELECT REGISTRATIONID
+                    INTO v_next
+                    FROM (
+                        SELECT c.REGISTRATIONID
+                        FROM CLASSREGISTRATION c
+                        JOIN WAITLISTREGISTRATION w
+                        ON c.REGISTRATIONID = w.REGISTRATIONID
+                        WHERE c.SESSIONID = sessions(i)
+                          AND c.REGISTRATIONSTATUS = 'Waitlisted'
+                          AND w.QUEUEPOSITION IS NOT NULL
+                        ORDER BY w.QUEUEPOSITION,
+                                 w.ORDER_DATE,
+                                 c.REGISTRATIONID
+                    )
+                    WHERE ROWNUM = 1;
+
+                    UPDATE CLASSREGISTRATION
+                    SET REGISTRATIONSTATUS = 'Registered'
+                    WHERE REGISTRATIONID = v_next
+                      AND REGISTRATIONSTATUS = 'Waitlisted';
+
+                EXCEPTION
+                    WHEN NO_DATA_FOUND THEN NULL;
+                END;
+
+            END IF;
+        END LOOP;
+    END AFTER STATEMENT;
+
+END TRG_AUTO_WAITLIST_PROMOTION;
+/
+
+ALTER TRIGGER TRG_AUTO_WAITLIST_PROMOTION ENABLE;
+
 -- DATA INSERTION
 
 
