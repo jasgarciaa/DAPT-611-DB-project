@@ -132,8 +132,29 @@ CREATE TABLE WaitlistRegistration (
 ALTER TABLE ClassRegistration ADD CONSTRAINT chk_cr_status
   CHECK (RegistrationStatus IN ('Registered','Waitlisted','Cancelled'));
 
--- SECTION C. SOURCE DATA / TASK 5 - MUST BE POPULATED BEFORE EXECUTION
+-- SECTION C. MOCK DATA
 
+-- Instructor
+INSERT INTO Instructor (InstructorID, FirstName, LastName, Phone, Email, Rating) VALUES (1, 'Maria', 'Lopez', '555-201-1001', 'maria.lopez@mdagym.com', 5.0);
+INSERT INTO Instructor (InstructorID, FirstName, LastName, Phone, Email, Rating) VALUES (2, 'James', 'Carter', '555-201-1002', 'james.carter@mdagym.com', 4.85);
+INSERT INTO Instructor (InstructorID, FirstName, LastName, Phone, Email, Rating) VALUES (3, 'Aisha', 'Patel', '555-201-1003', 'aisha.patel@mdagym.com', 4.7);
+INSERT INTO Instructor (InstructorID, FirstName, LastName, Phone, Email, Rating) VALUES (4, 'Derek', 'Nguyen', '555-201-1004', 'derek.nguyen@mdagym.com', 4.45);
+INSERT INTO Instructor (InstructorID, FirstName, LastName, Phone, Email, Rating) VALUES (5, 'Sofia', 'Romano', '555-201-1005', 'sofia.romano@mdagym.com', 4.1);
+INSERT INTO Instructor (InstructorID, FirstName, LastName, Phone, Email, Rating) VALUES (6, 'Tyler', 'Brooks', '555-201-1006', 'tyler.brooks@mdagym.com', 3.8);
+-- Member
+INSERT INTO Member (MemberID, FirstName, LastName, Phone, Email, MembershipStatus, JoinDate) VALUES (1, 'Olivia', 'Smith', '555-310-2001', 'olivia.smith@email.com', 'Active', DATE '2024-01-15');
+INSERT INTO Member (MemberID, FirstName, LastName, Phone, Email, MembershipStatus, JoinDate) VALUES (2, 'Liam', 'Johnson', '555-310-2002', 'liam.johnson@email.com', 'Active', DATE '2024-02-03');
+INSERT INTO Member (MemberID, FirstName, LastName, Phone, Email, MembershipStatus, JoinDate) VALUES (3, 'Emma', 'Williams', '555-310-2003', 'emma.williams@email.com', 'Active', DATE '2024-03-22');
+INSERT INTO Member (MemberID, FirstName, LastName, Phone, Email, MembershipStatus, JoinDate) VALUES (4, 'Noah', 'Brown', '555-310-2004', 'noah.brown@email.com', 'Active', DATE '2024-04-10');
+INSERT INTO Member (MemberID, FirstName, LastName, Phone, Email, MembershipStatus, JoinDate) VALUES (5, 'Ava', 'Jones', '555-310-2005', 'ava.jones@email.com', 'Active', DATE '2024-05-18');
+INSERT INTO Member (MemberID, FirstName, LastName, Phone, Email, MembershipStatus, JoinDate) VALUES (6, 'Ethan', 'Garcia', '555-310-2006', 'ethan.garcia@email.com', 'Active', DATE '2024-06-02');
+INSERT INTO Member (MemberID, FirstName, LastName, Phone, Email, MembershipStatus, JoinDate) VALUES (7, 'Mia', 'Miller', '555-310-2007', 'mia.miller@email.com', 'Active', DATE '2024-07-14');
+INSERT INTO Member (MemberID, FirstName, LastName, Phone, Email, MembershipStatus, JoinDate) VALUES (8, 'Lucas', 'Davis', '555-310-2008', 'lucas.davis@email.com', 'Active', DATE '2024-08-09');
+INSERT INTO Member (MemberID, FirstName, LastName, Phone, Email, MembershipStatus, JoinDate) VALUES (9, 'Chloe', 'Rodriguez', '555-310-2009', 'chloe.rodriguez@email.com', 'Active', DATE '2024-09-25');
+INSERT INTO Member (MemberID, FirstName, LastName, Phone, Email, MembershipStatus, JoinDate) VALUES (10, 'Mason', 'Martinez', '555-310-2010', 'mason.martinez@email.com', 'Active', DATE '2024-10-30');
+INSERT INTO Member (MemberID, FirstName, LastName, Phone, Email, MembershipStatus, JoinDate) VALUES (11, 'Harper', 'Hernandez', '555-310-2011', 'harper.hernandez@email.com', 'Active', DATE '2024-11-12');
+INSERT INTO Member (MemberID, FirstName, LastName, Phone, Email, MembershipStatus, JoinDate) VALUES (12, 'Logan', 'Wilson', '555-310-2012', 'logan.wilson@email.com', 'Active', DATE '2024-12-05');
+INSERT INTO Member (MemberID, FirstName, LastName, Phone, Email, MembershipStatus, JoinDate) VALUES (13, 'Ella', 'Anderson', '555-310-2013', 'ella.anderson@email.com', 'Active', DATE '2025-01-08');
 INSERT INTO Member (MemberID, FirstName, LastName, Phone, Email, MembershipStatus, JoinDate) VALUES (14, 'Jacob', 'Thomas', '555-310-2014', 'jacob.thomas@email.com', 'Active', DATE '2025-02-14');
 INSERT INTO Member (MemberID, FirstName, LastName, Phone, Email, MembershipStatus, JoinDate) VALUES (15, 'Grace', 'Taylor', '555-310-2015', 'grace.taylor@email.com', 'Active', DATE '2025-03-19');
 INSERT INTO Member (MemberID, FirstName, LastName, Phone, Email, MembershipStatus, JoinDate) VALUES (16, 'Aiden', 'Moore', '555-310-2016', 'aiden.moore@email.com', 'Active', DATE '2025-04-21');
