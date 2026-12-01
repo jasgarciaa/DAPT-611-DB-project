@@ -89,8 +89,7 @@ CREATE TABLE ClassSession (
   ALTER TABLE ClassSession ADD CONSTRAINT fk_id_classroom FOREIGN KEY (ClassroomID) NOT NULL
 	  REFERENCES Classroom (ClassroomID) ENABLE;
 
--- FIX RELATIONAL SCHEMA HERE
--- DISCIPLINE ( DisciplineID PK, DisciplineName, DisciplineID FK -> InstructorID) <- Relational Schema
+-- DISCIPLINE ( DisciplineID PK, DisciplineName, DisciplineID FK -> InstructorAbility) <- Relational Schema
 
 CREATE TABLE Discipline (
 	DisciplineID NUMBER(4 , 0) PRIMARY KEY , 
@@ -142,7 +141,6 @@ CONSTRAINT fk_wlr_registrationid FOREIGN KEY (RegistrationID) NOT NULL
 	REFERENCES ClassRegistration (RegistrationID)
 );
 
--- CHECK THIS ONE TOO
 -- INSTRUCTORABILITY (InstructorAbilityID PK, InstructorID FK -> INSTRUCTOR, DisciplineID FK -> DISCIPLINE) <- Relational Schema
 
 CREATE TABLE InstructorAbility (
