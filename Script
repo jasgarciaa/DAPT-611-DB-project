@@ -20,7 +20,7 @@ CREATE TABLE Instructor (
   LastName VARCHAR2 (25) ,
   Phone VARCHAR2 (20) ,
   Email VARCHAR2 (50) NOT NULL ,
-  Rating NUMBER (1,2)
+  Rating NUMBER (1, 2)
   );
 
 -- MEMBER (MemberID PK, FirstName, LastName, Phone, Email, MembershipStatus, JoinDate) <- Relational Schema
